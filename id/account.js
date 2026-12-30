@@ -1,4 +1,4 @@
-import { onUser, renamePseudo, loadGame, auth, db, A, F } from './onelevel-id.js';
+import { onUser, loadGame, auth, db, A, F } from './onelevel-id.js';
 
 const $ = id => document.getElementById(id);
 const say = text => { $('msg').textContent = text; };
@@ -18,7 +18,7 @@ onUser(async user => {
   try {
     const p = (await F.getDoc(F.doc(db, 'players', user.uid))).data();
     $('jumpix').textContent = p
-      ? `${Object.values(p.completedLevels || {}).filter(Boolean).length} niveaux terminés, ${nb(p.playerCoins)} pièces, ${nb(p.gems)} gemmes`
+      ? `pseudo au classement : ${p.pseudo || user.pseudo}, ${Object.values(p.completedLevels || {}).filter(Boolean).length} niveaux terminés, ${nb(p.playerCoins)} pièces, ${nb(p.gems)} gemmes`
       : 'pas encore joué';
     const c = await loadGame('clic');
     $('clic').textContent = c ? `${nb(JSON.parse(c.clicExtra || '{}').total)} points gagnés au total` : 'pas encore joué';
@@ -26,10 +26,6 @@ onUser(async user => {
 });
 
 $('open').onclick = () => $('olBtn').click();
-action('rename', async () => {
-  await renamePseudo($('pseudo').value.trim());
-  say('Pseudo modifié.');
-});
 // Firebase demande le mot de passe actuel pour les changements sensibles
 const confirmUser = () => A.reauthenticateWithCredential(auth.currentUser,
   A.EmailAuthProvider.credential(auth.currentUser.email, $('current').value));
