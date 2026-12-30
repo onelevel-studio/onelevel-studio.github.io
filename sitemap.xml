@@ -39,5 +39,10 @@
   <url>
     <loc>https://onelevel-studio.github.io/js/</loc>
   </url>
-  <url><loc>https://onelevel-studio.github.io/projets/</loc></url>
+  <url>
+    <loc>https://onelevel-studio.github.io/projets/</loc>
+  </url>
+  <url>
+    <loc>https://onelevel-studio.github.io/id/</loc>
+  </url>
 </urlset>
