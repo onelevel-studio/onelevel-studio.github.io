@@ -91,7 +91,7 @@ const say = text => { $('olMsg').textContent = text; };
 
 $('olSignup').onclick = run(async () => {
   const pseudo = $('olPseudo').value.trim(), mail = $('olMail').value.trim(), pass = $('olPass').value;
-  if (pseudo.length < 2) return say('2 caractères minimum pour le pseudo.');
+  if (pseudo.length < 2 || pseudo.includes('/')) return say('2 caractères minimum, sans « / ».');
   if (isBadPseudo(pseudo)) return say('Ce pseudo n’est pas autorisé.');
   if (!mail || pass.length < 6) return say('Indique un e-mail et un mot de passe de 6 caractères minimum.');
   $('olSignup').disabled = true;
@@ -117,14 +117,24 @@ $('olSignup').onclick = run(async () => {
   } finally { $('olSignup').disabled = false; }
 });
 
+// Réserve une fois pour toutes le pseudo OneLevel ID (les règles interdisent de le modifier)
+async function claimId(u, name) {
+  if (!name || name.includes('/')) return;
+  const ref = F.doc(db, 'users', u.uid);
+  if ((await F.getDoc(ref)).exists()) return;
+  const lower = name.toLowerCase(), batch = F.writeBatch(db);
+  batch.set(ref, { pseudo: name, pseudoLower: lower });
+  batch.set(F.doc(db, 'ids', lower), { uid: u.uid });
+  await batch.commit();
+}
 async function taken(pseudo, uid) {
-  const same = await F.getDocs(F.query(F.collection(db, 'players'),
-    F.where('pseudoLower', '==', pseudo.toLowerCase()), F.limit(2)));
-  return same.docs.some(d => d.id !== uid);
+  const id = await F.getDoc(F.doc(db, 'ids', pseudo.toLowerCase()));
+  return id.exists() && id.data().uid !== uid;
 }
 async function savePseudo(u, pseudo) {
   await A.updateProfile(u, { displayName: pseudo });
   await u.getIdToken(true); // le jeton ne doit plus dire « anonyme »
+  await claimId(u, pseudo);
   const names = { pseudo, pseudoLower: pseudo.toLowerCase() };
   const ref = F.doc(db, 'players', u.uid);
   if ((await F.getDoc(ref)).exists()) await F.updateDoc(ref, names);
@@ -133,13 +143,6 @@ async function savePseudo(u, pseudo) {
   // Anciens records : nouveau pseudo, sans bloquer en cas d'échec
   await Promise.allSettled(LEVELS.map(level =>
     F.updateDoc(F.doc(db, 'leaderboards', level, 'entries', u.uid), { pseudo })));
-}
-export async function renamePseudo(pseudo) {
-  if (pseudo.length < 2) throw new Error('2 caractères minimum.');
-  if (isBadPseudo(pseudo)) throw new Error('Ce pseudo n’est pas autorisé.');
-  if (await taken(pseudo, auth.currentUser.uid)) throw new Error('Ce pseudo est déjà pris.');
-  await savePseudo(auth.currentUser, pseudo);
-  refresh(auth.currentUser);
 }
 export { auth, db, A, F };
 
@@ -153,11 +156,16 @@ if (!document.querySelector('[data-id-page]')) {
   };
 }
 
-function refresh(u) {
+async function refresh(u) {
   user = null;
   // Les invités anonymes de Jumpix ne sont pas des comptes OneLevel ID
   if (u && !u.isAnonymous) {
-    user = { uid: u.uid, pseudo: u.displayName || 'Joueur' };
+    let pseudo = u.displayName || 'Joueur';
+    try {
+      await claimId(u, u.displayName?.trim());
+      pseudo = (await F.getDoc(F.doc(db, 'users', u.uid))).data()?.pseudo || pseudo;
+    } catch (e) { console.warn(e); }
+    user = { uid: u.uid, pseudo };
     // Copie pratique pour l'affichage. La vraie preuve de connexion reste Firebase Auth.
     localStorage.setItem(KEY, JSON.stringify(user));
   } else localStorage.removeItem(KEY);
