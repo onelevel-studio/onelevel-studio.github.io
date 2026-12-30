@@ -66,7 +66,7 @@
 
     <main>
         <h1>Politique de confidentialité</h1>
-        <p class="updated">Dernière mise à jour : 9 novembre 2026</p>
+        <p class="updated">Dernière mise à jour : 30 décembre 2026</p>
 
         <p>Cette page explique quelles données sont collectées sur le site OneLevel Studio, pourquoi, et comment vous pouvez exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.</p>
 
@@ -77,8 +77,9 @@
         <h2>2. Données collectées</h2>
         <p><strong>Formulaire de contact.</strong> Lorsque vous nous écrivez via le formulaire, nous collectons votre nom, votre adresse e-mail et le contenu de votre message. Ces données servent uniquement à répondre à votre demande. Le formulaire est géré par le service <a href="https://getform.io" target="_blank" rel="noopener noreferrer">Getform</a>, qui transmet les messages au studio.</p>
         <p><strong>Compte joueur et classement (Jumpix).</strong> Si vous créez un compte pour jouer à Jumpix, nous collectons votre adresse e-mail et votre mot de passe, ainsi que le pseudo et le skin que vous choisissez, vos temps de jeu et vos statistiques de progression (nombre de parties terminées, argent, nombre de morts, nombre d'ennemis vaincus, etc.). La connexion est gérée par le service Firebase Authentication de Google : votre mot de passe est stocké sous forme chiffrée (hachée) et nous n'y avons jamais accès en clair. Votre adresse e-mail n'est jamais affichée. En revanche, <strong>votre pseudo, votre skin, vos temps et vos statistiques de jeu sont affichés publiquement</strong> : nous vous conseillons de ne pas utiliser votre vrai nom. Des données techniques de connexion (adresse IP, date et heure de connexion) peuvent être traitées par Firebase pour assurer la sécurité du service. Les données du classement sont enregistrées dans une base de données Firebase.</p>
-        <p><strong>Mesure d'audience.</strong> Si vous acceptez les cookies, le site charge Google Tag Manager afin de mesurer la fréquentation et d'améliorer le site. Des données techniques (pages visitées, type d'appareil, navigateur, adresse IP…) peuvent alors être traitées par Google. Si vous refusez, Google Tag Manager n'est jamais chargé.</p>
-        <p><strong>Votre choix sur les cookies.</strong> Votre réponse à la bannière (accepté ou refusé) est enregistrée dans le stockage local de votre navigateur (clé <code>cookie-consent</code>). Cette information reste sur votre appareil et n'est pas transmise. Si vous êtes connecté à un compte joueur, Firebase enregistre en plus un jeton de session dans le stockage de votre navigateur afin de maintenir votre connexion. Il est strictement nécessaire au fonctionnement du compte et ne dépend donc pas de votre choix sur les cookies.</p>
+        <p><strong>OneLevel ID.</strong> Le compte joueur est commun aux jeux du studio. Lorsque vous êtes connecté, les autres jeux compatibles (par exemple Clic) enregistrent aussi votre progression dans Firebase, pour la retrouver d'un appareil à l'autre. Cette sauvegarde n'est accessible qu'à votre compte et au studio. Elle est conservée jusqu'à la suppression du compte. Les jeux enregistrent aussi la partie en cours, votre pseudo et votre identifiant de joueur dans le stockage local de votre navigateur.</p>
+        <p><strong>Mesure d'audience.</strong> Si vous acceptez les cookies, le site charge Google Analytics (via Google Tag Manager) afin de mesurer la fréquentation et d'améliorer le site. Des données techniques (pages visitées, type d'appareil, navigateur, adresse IP…) peuvent alors être traitées par Google. Si vous refusez, Google Tag Manager n'est jamais chargé.</p>
+        <p><strong>Votre choix sur les cookies.</strong> Votre réponse à la bannière (Google Analytics accepté ou refusé) est enregistrée dans le stockage local de votre navigateur (clé <code>cookie-consent</code>). Cette information reste sur votre appareil et n'est pas transmise. Si vous êtes connecté à un compte joueur, Firebase enregistre en plus un jeton de session dans le stockage de votre navigateur afin de maintenir votre connexion. Il est strictement nécessaire au fonctionnement du compte et ne dépend donc pas de votre choix sur les cookies.</p>
 
         <h2>3. Bases légales</h2>
         <ul>
@@ -101,7 +102,7 @@
         <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>.</p>
 
         <h2>8. Modifier votre choix sur les cookies</h2>
-        <p>Vous pouvez changer d'avis à tout moment : <a href="#" id="cookie-manage">Gérer les cookies</a>. La bannière s'affichera de nouveau sur la page d'accueil.</p>
+        <p>Vous pouvez changer d'avis à tout moment : <a href="index.html#cookies">Gérer les cookies</a>. Vos préférences s'ouvriront sur la page d'accueil.</p>
 
         <h2>9. Modifications</h2>
         <p>Cette politique peut évoluer. La date de dernière mise à jour est indiquée en haut de la page.</p>
@@ -112,13 +113,6 @@
         &copy; <span id="year">2026</span> OneLevel Studio. Tous droits réservés.
     </footer>
 
-    <script>
-        document.getElementById('cookie-manage').addEventListener('click', function (e) {
-            e.preventDefault();
-            try { localStorage.removeItem('cookie-consent'); } catch (err) {}
-            window.location.href = 'index.html';
-        });
-    </script>
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
