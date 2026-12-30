@@ -3,181 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OneLevel Studio</title>
-    <meta name="description" content="OneLevel Studio crée des jeux vidéo uniques et immersifs, ainsi que des applications et des outils web expérimentaux.">
+    <title>OneLevel Studio – Jeux vidéo</title>
+    <meta name="description" content="OneLevel Studio, studio de jeux vidéo. Découvrez Jumpix, notre jeu de plateforme.">
     <link rel="canonical" href="https://onelevel-studio.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OneLevel Studio">
     <meta property="og:locale" content="fr_FR">
-    <meta property="og:title" content="OneLevel Studio – Jeux vidéo et projets web">
-    <meta property="og:description" content="OneLevel Studio crée des jeux vidéo uniques et immersifs, ainsi que des applications et des outils web expérimentaux.">
+    <meta property="og:title" content="OneLevel Studio – Jeux vidéo">
+    <meta property="og:description" content="OneLevel Studio, studio de jeux vidéo. Découvrez Jumpix, notre jeu de plateforme.">
     <meta property="og:url" content="https://onelevel-studio.github.io/">
     <meta property="og:image" content="https://onelevel-studio.github.io/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="OneLevel Studio – Jeux vidéo et projets web">
-    <meta name="twitter:description" content="OneLevel Studio crée des jeux vidéo uniques et immersifs, ainsi que des applications et des outils web expérimentaux.">
+    <meta name="twitter:title" content="OneLevel Studio – Jeux vidéo">
+    <meta name="twitter:description" content="OneLevel Studio, studio de jeux vidéo. Découvrez Jumpix, notre jeu de plateforme.">
     <meta name="twitter:image" content="https://onelevel-studio.github.io/og-image.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link rel="stylesheet" href="css/grids.css">
-    <link rel="stylesheet" href="css/cards.css">
-    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/cookies.css">
 </head>
 <body>
-    <header>
-        <h1>OneLevel Studio</h1>
-        <nav>
-            <a href="#about">À propos</a>
-            <a href="#games">Jeux</a>
-            <a href="#apps">Applications</a>
-            <a href="#sites">Sites</a>
-            <a href="#developers">Développeurs</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-
-    <section class="hero">
-        <h2>Bienvenue chez OneLevel Studio</h2>
-        <p>Nous créons des expériences de jeu inoubliables.</p>
-    </section>
-
-    <section class="about" id="about">
-        <h2>À propos de nous</h2>
-        <p>OneLevel Studio est un studio de développement de jeux vidéo uniques et immersifs. Nous nous sommes également diversifiés dans le web, en créant des projets expérimentaux comme des outils en ligne ou des sites interactifs</p>
-    </section>
-<section class="games" id="games">
-    <h2>Nos jeux</h2>
-    <a href="https://onelevel-studio.github.io/Jumpix/" class="game-card" target="_blank">
-        <img src="https://onelevel-studio.github.io/Jumpix/logoJumpix.jpg" alt="Jumpix">
-        <h3>Jumpix</h3>
-        <p>Un jeu de plateforme.</p>
-    </a>
-    <a href="https://onelevel-studio.github.io/clic/" class="game-card" target="_blank">
-        <img src="https://onelevel-studio.github.io/clic/clic.png" alt="Clic">
-        <h3>Clic</h3>
-        <p>Un petit cookie cliqueur.</p>
-    </a>
-    <a href="https://onelevel-studio.github.io/littlegame/" class="game-card" target="_blank">
-        <img src="https://onelevel-studio.github.io/littlegame/littlegame.png" alt="littlegame">
-        <h3>littlegame</h3>
-        <p>des mini jeux.</p>
-    </a>
+<header><a class="logo" href="index.html">OneLevel Studio</a><nav><a href="#jumpix">Jumpix</a><a href="#games">Autres jeux</a><a href="projets/">Autres projets</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="vitrine" id="jumpix">
+  <div class="scene"><img src="Jumpix.png" alt="Aperçu de Jumpix : des plateformes et un pic rouge"></div>
+  <div class="pitch">
+    <img src="https://onelevel-studio.github.io/Jumpix/logoJumpix.jpg" alt="">
+    <div><h1>Jumpix</h1><p>Notre jeu de plateforme. Saute, évite les pics, recommence.</p></div>
+    <a class="btn" href="https://onelevel-studio.github.io/Jumpix/" target="_blank" rel="noopener">Jouer à Jumpix</a>
+  </div>
 </section>
-    <section class="apps" id="apps">
-    <h2>Nos applications</h2>
-
-    <a href="https://onelevel-studio.github.io/snake/" class="app-card" target="_blank">
-        <img src="https://onelevel-studio.github.io/snake/snake.jpg" alt="Snake">
-        <h3>Snake</h3>
-        <p>Un petit snake en ASCII jouable uniquement sur Windows.</p>
-    </a>
-        <a href="https://onelevel-studio.github.io/june-os/" class="app-card" target="_blank">
-        <img src="https://onelevel-studio.github.io/june-os/logo.jpg" alt="June">
-        <h3>June Os</h3>
-        <p>Un OS en batch en mode console</p>
-    </a>
-    <a href="https://onelevel-studio.github.io/junenet_download/" class="app-card" target="_blank">
-        <img src="https://onelevel-studio.github.io/junenet_download/junenet.png" alt="June">
-        <h3>JuneNet</h3>
-        <p>Un navigateur léger, rapide et personnel</p>
-    </a>
-    <a href="https://onelevel-studio.github.io/python/" class="app-card" target="_blank">
-        <img src="" alt="">
-        <h3>Python</h3>
-        <p>Téléchargement de scripts python.</p>
-    </a>
+<section id="games">
+  <h2>Autres jeux</h2>
+  <div class="grid"><a class="card" href="https://onelevel-studio.github.io/clic/" target="_blank" rel="noopener"><img src="https://onelevel-studio.github.io/clic/clic.png" alt="" loading="lazy"><div><h3>Clic</h3><p>Un petit cookie cliqueur.</p></div></a></div>
 </section>
-    <section class="sites" id="sites">
-    <h2>Nos sites</h2>
-        <a href="https://onelevel-studio.github.io/conv/" class="site-card" target="_blank">
-            <img src="https://onelevel-studio.github.io/conv/Convertisseur JPG vers ICO numérique.png" alt="Convertisseur">
-            <h3>Convertisseur</h3>
-            <p>Convertir des images.</p>
-        </a>
-        <a href="https://onelevel-studio.github.io/dashboard/" class="site-card" target="_blank">
-            <img src="" alt="">
-            <h3>Dashboard</h3>
-            <p>Un petit dashboard</p>
-        </a>
-        <a href="https://onelevel-studio.github.io/color/" class="site-card" target="_blank">
-            <img src="https://onelevel-studio.github.io/color/color.png" alt="ColorToCode">
-            <h3>ColorToCode</h3>
-            <p>Converti des couleurs en code hex, rgb et hsl.</p>
-        </a>
-        <a href="https://onelevel-studio.github.io/js/" class="site-card" target="_blank">
-            <img src="https://onelevel-studio.github.io/js/js.png" alt="Éditeur JavaScript">
-            <h3>Éditeur JavaScript</h3>
-            <p>exécute du javascript dans ton navigateur</p>
-        </a>
+<section class="band" id="about">
+  <h2>Le studio</h2>
+  <p>OneLevel Studio est un studio spécialisé dans le jeu vidéo. À côté, nous bricolons aussi <a class="lien" href="projets/">des applications et des sites</a>.</p>
+  <ul class="team"><li><img src="pp.jpg" alt=""><div><h3>Eliott</h3><p>Lead developer et designer</p></div></li><li><img src="pp.jpg" alt=""><div><h3>Leonie</h3><p>Graphiste</p></div></li><li><img src="pp.jpg" alt=""><div><h3>Maxence</h3><p>QA testeur</p></div></li></ul>
 </section>
-    
-<section class="developers" id="developers">
-    <h2>Nos développeurs</h2>
-    <div class="developers-grid">
-        <div class="developer-card">
-            <img src="pp.jpg" alt="Développeur 1">
-            <h3>Eliott</h3>
-            <p>Lead Developer & Designer</p>
-        </div>
-        <div class="developer-card">
-            <img src="pp.jpg" alt="Développeur 2">
-            <h3>Leonie</h3>
-            <p>Graphiste</p>
-        </div>
-        <div class="developer-card">
-            <img src="pp.jpg" alt="Développeur 3">
-            <h3>Maxence</h3>
-            <p>QA tester</p>
-        </div>
-    </div>
-</section>
-    <section class="partners" id="partners">
-    <h2>Nos sites partenaires</h2>
 
-    <div class="partners-grid">
-        <a href="https://fenyx-esport.github.io/" 
-           class="partner-card" 
-           target="_blank" 
-           id="Fenyx"
-           rel="noopener noreferrer">
-           
-            <img src="https://fenyx-esport.github.io/logo2.png" 
-                 alt="Logo de l'équipe esport Fenyx Esport" 
-                 loading="lazy">
-
-            <h3>Fenyx Esport</h3>
-            <p>équipe esport sur Brawl Stars 🔥</p>
-        </a>
-        <a href="https://ravenhold-srv.github.io"
-            class="partner-card"
-            target="_blank"
-            id="Ravenhold"
-            rel="noopener noreferrer">
-
-            <img src="https://ravenhold-srv.github.io/server-icon.png"
-                alt="Logo du serveur mincraft Ravenhold"
-                loading="lazy">
-
-            <h3>Ravenhold</h3>
-            <p>Serveur mincraft smp</p>
-                
-        </a>
-    </div>
-</section>
-    <section class="contact" id="contact">
-        <h2>Contactez-nous</h2>
-<form action="https://getform.io/f/aroxgnnb" method="POST">
+<section class="contact" id="contact">
+  <h2>Contactez-nous</h2>
+  <form action="https://getform.io/f/aroxgnnb" method="POST">
     <input type="text" name="nom" placeholder="Nom" required>
     <input type="email" name="email" placeholder="Email" required>
     <textarea name="message" placeholder="Votre message" rows="5" required></textarea>
     <button type="submit">Envoyer</button>
 </form>
-    </section>
-    <footer>
+</section>
+</main>
+<footer>
         <div class="footer-main">
             <p class="footer-copy">&copy; <span id="year">2026</span> OneLevel Studio. Tous droits réservés.</p>
             <div class="footer-links">
